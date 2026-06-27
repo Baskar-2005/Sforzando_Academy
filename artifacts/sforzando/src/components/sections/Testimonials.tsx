@@ -102,7 +102,7 @@ export function Testimonials() {
               <SwiperSlide key={t.name}>
                 <div
                   data-testid={`card-testimonial-${i}`}
-                  className="h-full bg-white/90 backdrop-blur-sm border border-white/60 rounded-2xl p-6 shadow-md flex flex-col"
+                  className="h-full bg-white/3 backdrop-blur-xl border border-white/8 rounded-2xl p-6 shadow-md flex flex-col"
                 >
                   <Stars />
                   <p className="text-foreground/80 text-sm leading-relaxed italic flex-1 mb-6">
