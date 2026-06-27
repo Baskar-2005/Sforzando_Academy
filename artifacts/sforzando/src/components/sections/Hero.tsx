@@ -4,26 +4,32 @@ import { useRef } from "react";
 import { useAppReady } from "@/contexts/AppReadyContext";
 
 function WarmNotes() {
-  const notes = ["♩", "♪", "♫", "♬", "♭", "♮", "♯"];
-  const items = Array.from({ length: 14 }, (_, i) => ({
+  const notes = ["♩", "♪", "♫", "♬", "♭"];
+  // Fewer notes, no rotation, simpler opacity — far less GPU cost
+  const items = Array.from({ length: 7 }, (_, i) => ({
     id: i,
     note: notes[i % notes.length],
-    left: `${8 + (i / 14) * 84}%`,
-    delay: i * 0.7,
-    duration: 14 + (i % 5) * 3,
-    size: 18 + (i % 4) * 10,
-    opacity: 0.12 + (i % 3) * 0.06,
+    left: `${10 + i * 13}%`,
+    delay: i * 1.4,
+    duration: 18 + i * 2,
+    size: 20 + (i % 3) * 8,
+    opacity: 0.1 + (i % 2) * 0.05,
   }));
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ willChange: "auto" }}>
       {items.map((item) => (
         <motion.div
           key={item.id}
           className="absolute select-none"
-          style={{ left: item.left, fontSize: item.size, color: `rgba(193,127,42,${item.opacity})` }}
-          initial={{ y: "110vh", rotate: -15, opacity: 0 }}
-          animate={{ y: "-15vh", rotate: 15, opacity: [0, item.opacity, item.opacity, 0] }}
+          style={{
+            left: item.left,
+            fontSize: item.size,
+            color: `rgba(193,127,42,${item.opacity})`,
+            willChange: "transform, opacity",
+          }}
+          initial={{ y: "105vh", opacity: 0 }}
+          animate={{ y: "-10vh", opacity: [0, item.opacity, item.opacity, 0] }}
           transition={{ duration: item.duration, delay: item.delay, repeat: Infinity, ease: "linear" }}
         >
           {item.note}
@@ -45,12 +51,11 @@ function AnimatedHeadline({ ready }: { ready: boolean }) {
   };
 
   const wordVariants = {
-    hidden: { opacity: 0, y: 48, filter: "blur(8px)" },
+    hidden: { opacity: 0, y: 32 },
     show: {
       opacity: 1,
       y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.75, ease: "easeOut" as const },
+      transition: { duration: 0.65, ease: "easeOut" as const },
     },
   };
 
@@ -113,16 +118,14 @@ export function Hero() {
   const { ready } = useAppReady();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const yContent = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const opacityContent = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  // No y-parallax on content — only opacity fade to prevent layout thrashing on scroll
+  const opacityContent = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-  /* Reusable fade-up variant */
+  /* Reusable fade-up variant — no blur filter (GPU-expensive on scroll) */
   const fadeUp = (delay: number) => ({
-    initial: { opacity: 0, y: 36, filter: "blur(6px)" },
-    animate: ready
-      ? { opacity: 1, y: 0, filter: "blur(0px)" }
-      : { opacity: 0, y: 36, filter: "blur(6px)" },
-    transition: { duration: 0.75, delay, ease: "easeOut" as const },
+    initial: { opacity: 0, y: 28 },
+    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 },
+    transition: { duration: 0.65, delay, ease: "easeOut" as const },
   });
 
   return (
@@ -172,8 +175,8 @@ export function Hero() {
 
       <WarmNotes />
 
-      {/* Main content — parallax wrapper */}
-      <motion.div style={{ y: yContent, opacity: opacityContent }} className="relative z-10 w-full">
+      {/* Main content — opacity fade on scroll only (no y-parallax to prevent jank) */}
+      <motion.div style={{ opacity: opacityContent }} className="relative z-10 w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
 
