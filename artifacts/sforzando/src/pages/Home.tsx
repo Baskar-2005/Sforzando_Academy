@@ -15,6 +15,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Events } from "@/components/sections/Events";
 import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
+import { WhatsAppFAB } from "@/components/ui/WhatsAppFAB";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
       <div className="min-h-screen font-sans">
         <ScrollProgress />
         <Navbar />
+        <WhatsAppFAB />
         <main>
           <Hero />
           <Stats />
