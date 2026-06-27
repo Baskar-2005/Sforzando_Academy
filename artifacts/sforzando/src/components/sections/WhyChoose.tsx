@@ -89,7 +89,7 @@ export function WhyChoose() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
                 whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
-                className="group bg-white/3 backdrop-blur-xl border border-white/8 rounded-2xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/20 hover:bg-white/6 hover:border-primary/30 transition-all duration-300 cursor-default"
+                className="group warm-card warm-card-hover rounded-2xl p-6 transition-all duration-300 cursor-default"
               >
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${reason.gradient} flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform`}>
                   <Icon className="w-6 h-6 text-white" />

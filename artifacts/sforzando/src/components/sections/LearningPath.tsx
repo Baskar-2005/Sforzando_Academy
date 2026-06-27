@@ -64,7 +64,7 @@ export function LearningPath() {
                       {i + 1}
                     </div>
                   </div>
-                  <div className="flex-1 bg-white/3 backdrop-blur-xl border border-white/8 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:shadow-primary/20 hover:bg-white/6 transition-all duration-300">
+                  <div className="flex-1 warm-card warm-card-hover rounded-2xl p-5">
                     <h3 className="font-bold text-foreground text-lg mb-1">{step.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
                   </div>

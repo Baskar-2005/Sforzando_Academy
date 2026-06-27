@@ -1,3 +1,4 @@
+import { LoadingScreen } from "../components/ui/LoadingScreen";
 import { ScrollProgress } from "../components/ui/ScrollProgress";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
@@ -16,24 +17,27 @@ import { Contact } from "../components/sections/Contact";
 
 export default function Home() {
   return (
-    <div className="min-h-screen font-sans">
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Courses />
-        <Piano />
-        <Teachers />
-        <LearningPath />
-        <WhyChoose />
-        <Testimonials />
-        <Events />
-        <FAQ />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <LoadingScreen />
+      <div className="min-h-screen font-sans">
+        <ScrollProgress />
+        <Navbar />
+        <main>
+          <Hero />
+          <Stats />
+          <About />
+          <Courses />
+          <Piano />
+          <Teachers />
+          <LearningPath />
+          <WhyChoose />
+          <Testimonials />
+          <Events />
+          <FAQ />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }

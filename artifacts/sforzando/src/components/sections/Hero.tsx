@@ -1,236 +1,406 @@
-import { FloatingNotes } from "../ui/FloatingNotes";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Play, ChevronDown, Sparkles } from "lucide-react";
+import { Play, ChevronDown, Star, Users } from "lucide-react";
 import { useRef } from "react";
+
+function WarmNotes() {
+  const notes = ["♩", "♪", "♫", "♬", "♭", "♮", "♯"];
+  const items = Array.from({ length: 14 }, (_, i) => ({
+    id: i,
+    note: notes[i % notes.length],
+    left: `${8 + (i / 14) * 84}%`,
+    delay: i * 0.7,
+    duration: 14 + (i % 5) * 3,
+    size: 18 + (i % 4) * 10,
+    opacity: 0.12 + (i % 3) * 0.06,
+  }));
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {items.map((item) => (
+        <motion.div
+          key={item.id}
+          className="absolute select-none"
+          style={{ left: item.left, fontSize: item.size, color: `rgba(193,127,42,${item.opacity})` }}
+          initial={{ y: "110vh", rotate: -15, opacity: 0 }}
+          animate={{ y: "-15vh", rotate: 15, opacity: [0, item.opacity, item.opacity, 0] }}
+          transition={{
+            duration: item.duration,
+            delay: item.delay,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          {item.note}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.18, delayChildren: 0.3 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    show: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" as const } },
-  };
+  const yContent = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const opacityContent = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   return (
     <section
       ref={ref}
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050310]"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      style={{ background: "linear-gradient(160deg, #FFF8EE 0%, #FDF0D5 45%, #FCEBD0 70%, #FFF4E0 100%)" }}
     >
-      {/* Animated gradient orbs */}
+      {/* Background warm glow orbs */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(124,58,237,0.35) 0%, transparent 70%)",
-          }}
+          animate={{ scale: [1, 1.18, 1], opacity: [1, 1, 1] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[-25%] right-[-10%] w-[65vw] h-[65vw] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(255,200,80,0.22) 0%, transparent 70%)" }}
         />
         <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-[-10%] right-[-15%] w-[60vw] h-[60vw] rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(79,70,229,0.4) 0%, transparent 70%)",
-          }}
+          animate={{ scale: [1, 1.12, 1] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-[-20%] left-[-15%] w-[60vw] h-[60vw] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(220,140,60,0.18) 0%, transparent 70%)" }}
         />
         <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-          className="absolute top-[30%] left-[40%] w-[40vw] h-[40vw] rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%)",
-          }}
+          animate={{ scale: [1, 1.25, 1] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute top-[40%] left-[35%] w-[30vw] h-[30vw] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(255,220,120,0.14) 0%, transparent 70%)" }}
         />
       </div>
 
-      {/* Dot grid */}
+      {/* Warm dot texture */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-20"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-
-      {/* Diagonal lines accent */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-5"
-        style={{
-          backgroundImage: "repeating-linear-gradient(45deg, rgba(212,175,55,0.8) 0px, rgba(212,175,55,0.8) 1px, transparent 1px, transparent 60px)",
+          backgroundImage: "radial-gradient(circle, rgba(193,127,42,0.12) 1.2px, transparent 1.2px)",
+          backgroundSize: "44px 44px",
         }}
       />
 
       {/* Floating music notes */}
-      <FloatingNotes />
+      <WarmNotes />
 
-      {/* Parallax content */}
-      <motion.div style={{ y, opacity }} className="relative z-10 w-full">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 pb-24">
+      {/* Decorative staff lines */}
+      <div className="absolute inset-0 pointer-events-none flex flex-col justify-center gap-3 opacity-[0.045] px-12 overflow-hidden">
+        {[0,1,2,3,4].map(i => (
+          <div key={i} className="w-full h-px" style={{ background: "#C17F2A" }} />
+        ))}
+      </div>
 
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 bg-white/5 border border-white/15 backdrop-blur-sm rounded-full px-5 py-2 mb-8"
-          >
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-sm text-white/80 font-medium tracking-wide">Chennai's Premier Music Academy</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
-          </motion.div>
+      {/* Main content */}
+      <motion.div style={{ y: yContent, opacity: opacityContent }} className="relative z-10 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
 
-          <motion.div variants={containerVariants} initial="hidden" animate="show">
-            {/* Main headline */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-6xl md:text-8xl lg:text-[6.5rem] font-black text-white leading-[0.95] tracking-tight mb-8"
-            >
-              <span className="block">Every Great</span>
-              <span className="block relative">
-                <span
-                  className="relative inline-block bg-gradient-to-r from-[#D4AF37] via-[#f0d070] to-[#D4AF37] bg-clip-text text-transparent"
-                  style={{ WebkitBackgroundClip: "text" }}
-                >
-                  Musician
+            {/* ─── Left: Text ─── */}
+            <div>
+              {/* Eyebrow */}
+              <motion.div
+                initial={{ opacity: 0, x: -24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-7"
+                style={{
+                  background: "rgba(193,127,42,0.1)",
+                  border: "1px solid rgba(193,127,42,0.22)",
+                }}
+              >
+                <Star className="w-3.5 h-3.5 fill-[#C17F2A] text-[#C17F2A]" />
+                <span className="text-sm font-semibold tracking-wide" style={{ color: "#C17F2A" }}>
+                  Chennai's #1 Music Academy
                 </span>
-              </span>
-              <span className="block text-white/90">Starts With</span>
-              <span className="block">
-                <span className="italic font-light text-white/60">One</span>{" "}
-                <span className="relative">
-                  Note.
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C17F2A] animate-pulse" />
+              </motion.div>
+
+              {/* Headline */}
+              <motion.h1
+                initial={{ opacity: 0, y: 32 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="font-black leading-[1.02] mb-5"
+                style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)", color: "#2C1A0E" }}
+              >
+                Where{" "}
+                <span className="relative inline-block">
+                  <span
+                    className="relative z-10"
+                    style={{
+                      background: "linear-gradient(135deg, #C17F2A 0%, #E8A845 55%, #C17F2A 100%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
+                    Music
+                  </span>
                   <motion.span
-                    className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-[#7C3AED] to-[#D4AF37] rounded-full"
-                    initial={{ scaleX: 0 }}
+                    className="absolute -bottom-1 left-0 right-0 h-1 rounded-full"
+                    style={{ background: "linear-gradient(90deg, #C17F2A, #E8A845)" }}
+                    initial={{ scaleX: 0, transformOrigin: "left" }}
                     animate={{ scaleX: 1 }}
-                    transition={{ delay: 1.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                    style={{ transformOrigin: "left" }}
+                    transition={{ delay: 1.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </span>
-              </span>
-            </motion.h1>
+                <br />
+                Finds Its{" "}
+                <em
+                  className="not-italic"
+                  style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#8B5E3C" }}
+                >
+                  Voice.
+                </em>
+              </motion.h1>
 
-            {/* Subheadline */}
-            <motion.p
-              variants={itemVariants}
-              className="text-lg md:text-xl text-white/50 mb-12 max-w-xl mx-auto leading-relaxed font-light"
-            >
-              Learn piano, guitar, keyboard & music theory from passionate masters — for every age, every dream.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <a
-                href="#contact"
-                className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-[#0a0820] overflow-hidden transition-transform hover:scale-105 active:scale-95 shadow-2xl shadow-[#D4AF37]/30"
+              {/* Sub */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+                className="text-lg leading-relaxed mb-9 max-w-lg"
+                style={{ color: "#7A4E2D", fontWeight: 400 }}
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-[#D4AF37] via-[#f0d070] to-[#D4AF37] bg-[length:200%] animate-[shimmer_3s_ease-in-out_infinite]" />
-                <span className="relative font-extrabold tracking-wide">Book Free Trial Class</span>
-              </a>
+                Learn piano, guitar, keyboard & music theory from passionate masters in a warm, 
+                nurturing space — crafted for every age and every dream.
+              </motion.p>
 
-              <a
-                href="#courses"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white border border-white/20 bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-white/40 transition-all duration-300 hover:scale-105"
+              {/* CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.54 }}
+                className="flex flex-col sm:flex-row gap-4 mb-12"
               >
-                Explore Courses
-              </a>
+                <a
+                  href="#contact"
+                  className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-white transition-all duration-300 hover:scale-105 active:scale-95"
+                  style={{
+                    background: "linear-gradient(135deg, #C17F2A 0%, #E8A845 100%)",
+                    boxShadow: "0 8px 32px rgba(193,127,42,0.38), 0 2px 8px rgba(0,0,0,0.08)",
+                  }}
+                >
+                  Book Free Trial Class
+                </a>
+                <a
+                  href="#courses"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105"
+                  style={{
+                    background: "rgba(193,127,42,0.08)",
+                    border: "1.5px solid rgba(193,127,42,0.3)",
+                    color: "#7A4E2D",
+                  }}
+                >
+                  Explore Courses
+                </a>
+              </motion.div>
 
-              <button className="flex items-center gap-3 text-white/70 hover:text-white font-medium transition-colors group mt-2 sm:mt-0">
-                <span className="relative w-12 h-12 rounded-full flex items-center justify-center border border-white/20 bg-white/5 backdrop-blur-sm group-hover:bg-white/10 transition-colors overflow-hidden">
-                  <motion.span
-                    className="absolute inset-0 rounded-full bg-white/10"
-                    animate={{ scale: [1, 1.6, 1], opacity: [0.5, 0, 0.5] }}
-                    transition={{ duration: 2.5, repeat: Infinity }}
-                  />
-                  <Play className="w-5 h-5 fill-current ml-0.5 relative z-10" />
-                </span>
-                <span>Watch Academy Tour</span>
-              </button>
-            </motion.div>
-          </motion.div>
-
-          {/* Stats row */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-            className="mt-20 flex flex-wrap items-center justify-center gap-8"
-          >
-            {[
-              { value: "1000+", label: "Students" },
-              { value: "5.0 ★", label: "Google Rating" },
-              { value: "15+", label: "Years" },
-              { value: "12", label: "Courses" },
-            ].map((s, i) => (
-              <div key={i} className="flex items-center gap-4">
-                <div className="text-center">
-                  <div className="text-2xl font-black text-white">{s.value}</div>
-                  <div className="text-xs text-white/40 uppercase tracking-widest">{s.label}</div>
+              {/* Social proof */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.7 }}
+                className="flex items-center gap-6"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2.5">
+                    {["#E8A845","#C17F2A","#D4724A","#9B7FBD"].map((c, i) => (
+                      <div
+                        key={i}
+                        className="w-8 h-8 rounded-full border-2 border-[#FFF8EE] flex items-center justify-center text-[10px] font-bold text-white"
+                        style={{ background: c }}
+                      >
+                        {["PS","AR","DK","MV"][i]}
+                      </div>
+                    ))}
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold" style={{ color: "#2C1A0E" }}>1,000+ students</div>
+                    <div className="flex gap-0.5 mt-0.5">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3 h-3 fill-[#E8A845] text-[#E8A845]" />
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                {i < 3 && <div className="w-px h-10 bg-white/10" />}
+                <div className="w-px h-10 bg-amber-200" />
+                <div>
+                  <div className="text-xs font-semibold" style={{ color: "#2C1A0E" }}>15+ Years</div>
+                  <div className="text-xs" style={{ color: "#9B7055" }}>of excellence</div>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* ─── Right: Visual card ─── */}
+            <motion.div
+              initial={{ opacity: 0, x: 40, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:block relative"
+            >
+              {/* Main visual card */}
+              <div
+                className="relative rounded-3xl overflow-hidden"
+                style={{
+                  background: "linear-gradient(145deg, rgba(255,252,247,0.9) 0%, rgba(255,245,220,0.85) 100%)",
+                  border: "1px solid rgba(193,127,42,0.18)",
+                  boxShadow: "0 32px 80px rgba(193,127,42,0.18), 0 8px 24px rgba(0,0,0,0.06)",
+                  padding: "2.5rem",
+                  backdropFilter: "blur(12px)",
+                }}
+              >
+                {/* Sheet music visual */}
+                <div className="mb-6">
+                  <div className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: "#C17F2A" }}>
+                    ♩ Today's Lesson
+                  </div>
+                  <div className="relative h-24 mb-2 overflow-hidden rounded-xl" style={{ background: "rgba(193,127,42,0.05)", border: "1px solid rgba(193,127,42,0.1)" }}>
+                    <div className="absolute inset-0 flex flex-col justify-center gap-3 px-4">
+                      {[0,1,2,3,4].map(i => (
+                        <div key={i} className="w-full h-px" style={{ background: "rgba(193,127,42,0.2)" }} />
+                      ))}
+                    </div>
+                    {/* Animated notes on staff */}
+                    {[
+                      { left: "15%", bottom: "38%", delay: 0 },
+                      { left: "28%", bottom: "52%", delay: 0.15 },
+                      { left: "41%", bottom: "44%", delay: 0.3 },
+                      { left: "55%", bottom: "58%", delay: 0.45 },
+                      { left: "68%", bottom: "34%", delay: 0.6 },
+                      { left: "81%", bottom: "48%", delay: 0.75 },
+                    ].map((note, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute text-lg font-bold"
+                        style={{ left: note.left, bottom: note.bottom, color: "#C17F2A" }}
+                        initial={{ opacity: 0, scale: 0.3 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 1.2 + note.delay, duration: 0.4, type: "spring" }}
+                      >
+                        ♩
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Mini piano */}
+                <div className="mb-6">
+                  <div className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "#C17F2A" }}>♪ Practice Piano</div>
+                  <div className="relative flex gap-[2px]" style={{ height: 56 }}>
+                    {[0,1,2,3,4,5,6,7].map(i => (
+                      <motion.div
+                        key={i}
+                        whileHover={{ background: "linear-gradient(180deg, #FFF8EE, #FFE49A)" }}
+                        className="flex-1 rounded-b-md cursor-pointer transition-colors"
+                        style={{
+                          background: "linear-gradient(180deg, #FFFDF8 0%, #FFF0D0 100%)",
+                          border: "1px solid rgba(193,127,42,0.15)",
+                          boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
+                        }}
+                      />
+                    ))}
+                    {[0.6,1.6,3.6,4.6,5.6].map((pos, i) => (
+                      <motion.div
+                        key={i}
+                        whileHover={{ background: "linear-gradient(180deg, #5C3A1E, #8B5E3C)" }}
+                        className="absolute top-0 cursor-pointer rounded-b-sm transition-colors z-10"
+                        style={{
+                          left: `calc(${pos / 8 * 100}% + ${pos * 0.5}px)`,
+                          width: "10%",
+                          height: "65%",
+                          background: "linear-gradient(180deg, #3D2B0E, #6B4A1E)",
+                          boxShadow: "inset 0 -2px 4px rgba(255,200,100,0.1), 2px 2px 6px rgba(0,0,0,0.25)",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Stats row */}
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    { val: "1K+", label: "Students" },
+                    { val: "5.0★", label: "Rating" },
+                    { val: "15+", label: "Years" },
+                  ].map((s) => (
+                    <div
+                      key={s.val}
+                      className="text-center py-3 rounded-xl"
+                      style={{ background: "rgba(193,127,42,0.07)", border: "1px solid rgba(193,127,42,0.12)" }}
+                    >
+                      <div className="text-lg font-black" style={{ color: "#C17F2A" }}>{s.val}</div>
+                      <div className="text-[10px] font-medium mt-0.5" style={{ color: "#9B7055" }}>{s.label}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </motion.div>
+
+              {/* Floating badge: Watch tour */}
+              <motion.button
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.4 }}
+                whileHover={{ scale: 1.05 }}
+                className="absolute -bottom-6 -left-8 flex items-center gap-3 rounded-2xl px-5 py-3.5 cursor-pointer"
+                style={{
+                  background: "rgba(255,252,247,0.95)",
+                  border: "1px solid rgba(193,127,42,0.2)",
+                  boxShadow: "0 12px 36px rgba(193,127,42,0.18)",
+                  backdropFilter: "blur(12px)",
+                }}
+              >
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{ background: "linear-gradient(135deg, #C17F2A, #E8A845)" }}
+                >
+                  <Play className="w-4 h-4 fill-white text-white ml-0.5" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold" style={{ color: "#2C1A0E" }}>Watch Academy Tour</div>
+                  <div className="text-[10px]" style={{ color: "#9B7055" }}>2 min · Inspiring</div>
+                </div>
+              </motion.button>
+
+              {/* Floating badge: Next batch */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.6 }}
+                animate-second={{ y: [0, -8, 0] }}
+                className="absolute -top-6 -right-4 rounded-2xl px-4 py-3"
+                style={{
+                  background: "rgba(255,252,247,0.95)",
+                  border: "1px solid rgba(193,127,42,0.2)",
+                  boxShadow: "0 8px 24px rgba(193,127,42,0.15)",
+                  backdropFilter: "blur(12px)",
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4" style={{ color: "#C17F2A" }} />
+                  <div>
+                    <div className="text-xs font-bold" style={{ color: "#2C1A0E" }}>Now Enrolling</div>
+                    <div className="text-[10px]" style={{ color: "#9B7055" }}>Piano · Guitar · Vocals</div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </motion.div>
 
-      {/* Floating accent badges */}
-      <motion.div
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/3 left-6 hidden xl:flex items-center gap-3 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-3 text-white"
-      >
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#f0d070] flex items-center justify-center text-xs font-black text-[#0a0820]">5.0</div>
-        <div>
-          <div className="text-xs text-white/50 leading-none mb-1">Google Rating</div>
-          <div className="text-yellow-400 text-sm">★★★★★</div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        animate={{ y: [0, 14, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-1/3 right-6 hidden xl:block bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-3"
-      >
-        <div className="text-xs text-white/50 mb-1">Now enrolling</div>
-        <div className="text-white font-bold">Piano Masterclasses</div>
-        <div className="flex items-center gap-1 mt-2">
-          {[1,2,3,4].map(n => (
-            <div key={n} className="w-5 h-5 rounded-full bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] border-2 border-[#050310] -ml-1 first:ml-0" />
-          ))}
-          <span className="text-white/50 text-xs ml-2">+18 enrolled</span>
-        </div>
-      </motion.div>
-
-      {/* Scroll indicator */}
+      {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30"
+        transition={{ delay: 2.2 }}
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
+        style={{ color: "rgba(193,127,42,0.45)" }}
       >
-        <span className="text-xs uppercase tracking-[0.2em] font-medium">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          <ChevronDown className="w-5 h-5" />
+        <span className="text-[10px] uppercase tracking-[0.22em] font-semibold">Scroll</span>
+        <motion.div animate={{ y: [0, 7, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
+          <ChevronDown className="w-4 h-4" />
         </motion.div>
       </motion.div>
     </section>

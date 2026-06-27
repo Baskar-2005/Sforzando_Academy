@@ -78,7 +78,7 @@ export function Events() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group flex gap-5 bg-white/3 backdrop-blur-xl border border-white/8 rounded-2xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/20 hover:bg-white/6 hover:border-primary/30 transition-all duration-300"
+                className="group flex gap-5 warm-card warm-card-hover rounded-2xl p-6"
               >
                 <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${event.color} flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform`}>
                   <Icon className="w-7 h-7 text-white" />

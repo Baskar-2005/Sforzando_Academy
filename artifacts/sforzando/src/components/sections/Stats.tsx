@@ -23,7 +23,7 @@ export function Stats() {
               transition={{ duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="relative group"
             >
-              <div className="bg-white/3 backdrop-blur-xl border border-white/8 border-t-4 border-t-[#D4AF37] rounded-2xl p-6 text-center shadow-lg shadow-black/40 hover:shadow-xl hover:shadow-primary/20 hover:bg-white/6 transition-all duration-300 hover:-translate-y-2">
+              <div className="warm-card warm-card-hover rounded-2xl p-6 text-center border-t-4 border-t-[#C17F2A]">
                 <div className="text-4xl md:text-5xl font-extrabold text-primary mb-1">
                   <CountUp
                     end={stat.value}

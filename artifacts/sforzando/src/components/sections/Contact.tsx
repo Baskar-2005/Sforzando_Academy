@@ -168,7 +168,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="bg-white/3 backdrop-blur-xl border border-white/8 rounded-2xl p-8 shadow-xl">
+            <div className="warm-card rounded-2xl p-8">
               <h3 className="text-2xl font-bold text-foreground mb-6">Book Your Free Trial</h3>
               {submitted ? (
                 <motion.div

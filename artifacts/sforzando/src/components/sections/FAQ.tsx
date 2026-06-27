@@ -70,7 +70,7 @@ export function FAQ() {
                 key={i}
                 value={`faq-${i}`}
                 data-testid={`accordion-faq-${i}`}
-                className="bg-white/3 backdrop-blur-xl border border-white/8 rounded-xl px-6 shadow-sm"
+                className="warm-card rounded-xl px-6"
               >
                 <AccordionTrigger className="text-left font-semibold text-foreground hover:text-primary transition-colors py-5 hover:no-underline">
                   {faq.q}

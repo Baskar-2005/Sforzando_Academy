@@ -84,7 +84,7 @@ export function Teachers() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              className="group bg-white/3 backdrop-blur-xl border border-white/8 rounded-2xl p-6 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:bg-white/6 hover:border-primary/30 transition-all duration-300"
+              className="group warm-card warm-card-hover rounded-2xl p-6 transition-all duration-300"
             >
               <div className="flex items-center gap-4 mb-4">
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${teacher.gradient} flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-105 transition-transform`}>
