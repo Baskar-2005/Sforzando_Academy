@@ -1,0 +1,781 @@
+# SFORZANDO MUSIC ACADEMY — PREMIUM MUSIC ACADEMY WEBSITE
+
+You are an award-winning UI/UX designer, creative director, and senior full-stack developer.
+
+Your task is to create an **Awwwards-quality**, **luxurious**, **emotionally engaging**, and **immersive** website for **Sforzando Music Academy**.
+
+This is **NOT** a typical music school website.
+
+The website should feel like entering a world where **music comes alive**. It should inspire children, teenagers, and adults to begin their musical journey while showcasing professionalism, passion, and creativity.
+
+Take inspiration from:
+
+* Yamaha Music School
+* Berklee College of Music
+* Abbey Road Studios
+* Steinway & Sons
+* Fender
+* Roland
+* Spotify Editorial
+* Apple Music
+* Awwwards Music Websites
+
+Visitors should immediately feel:
+
+🎹 "I want to learn music here."
+
+---
+
+# IMPORTANT
+
+First install and use **UI UX Pro Max**
+
+```bash id="music001"
+npm install -g ui-ux-pro-max-cli
+
+uipro init --ai codex
+```
+
+Use premium UI UX Pro Max components, layouts, and animations throughout the project.
+
+Also install
+
+* Framer Motion
+* GSAP
+* Lenis Smooth Scroll
+* Tailwind CSS
+* React Icons
+* Lucide React
+* React CountUp
+* SwiperJS
+* React Hook Form
+* Lottie React
+* WaveSurfer.js
+* Tone.js (Interactive Piano)
+* Three.js (Hero Animation)
+
+---
+
+# Typography
+
+Use **Poppins** throughout.
+
+Elegant typography.
+
+Beautiful spacing.
+
+Modern headings.
+
+---
+
+# DESIGN STYLE
+
+Modern
+
+Premium
+
+Elegant
+
+Minimal
+
+Musical
+
+Interactive
+
+Glassmorphism
+
+Luxury
+
+Editorial
+
+Warm
+
+Creative
+
+---
+
+# COLOR PALETTE
+
+Background
+
+#FAFBFF
+
+Cards
+
+rgba(255,255,255,.72)
+
+Primary
+
+#4F46E5
+
+Accent
+
+#7C3AED
+
+Gold
+
+#D4AF37
+
+Soft Blue
+
+#60A5FA
+
+White
+
+#FFFFFF
+
+Text
+
+#1E293B
+
+Border
+
+rgba(255,255,255,.4)
+
+Soft gradients.
+
+Beautiful glow.
+
+Glass effects.
+
+---
+
+# HERO SECTION ⭐⭐⭐⭐⭐
+
+The hero should be breathtaking.
+
+Background
+
+A grand piano in a beautifully lit music studio with sunlight streaming through large windows. Soft floating music notes drift across the screen while subtle sound waves move in the background. Musical staff lines gently animate through the scene.
+
+Headline
+
+**"Every Great Musician Starts With One Note."**
+
+Subheadline
+
+Learn piano, guitar, keyboard, music theory, and performance from passionate instructors in an inspiring environment designed for students of every age.
+
+Buttons
+
+Book Free Trial Class
+
+Explore Courses
+
+Watch Academy Tour
+
+Floating Cards
+
+⭐ 5.0 Rating
+
+🎹 Piano
+
+🎸 Guitar
+
+🎼 Music Theory
+
+---
+
+# CINEMATIC HERO ANIMATION ⭐⭐⭐⭐⭐
+
+Website loads
+
+↓
+
+Piano keys appear
+
+↓
+
+One key is pressed
+
+↓
+
+A musical note rises
+
+↓
+
+Sound waves spread
+
+↓
+
+Background slowly reveals
+
+↓
+
+Headline fades in
+
+↓
+
+Buttons animate
+
+↓
+
+Floating music notes begin moving
+
+---
+
+# INTERACTIVE PIANO ⭐⭐⭐⭐⭐
+
+Display a beautiful piano.
+
+Visitors can click keys.
+
+Each key plays an authentic piano sound.
+
+Pressed keys animate beautifully.
+
+Perfect for desktop and mobile.
+
+---
+
+# FLOATING MUSIC NOTES
+
+Throughout the website
+
+Music notes gently float upward.
+
+Treble clefs.
+
+Bass clefs.
+
+Notes should:
+
+Rotate slowly.
+
+Fade naturally.
+
+Never distract.
+
+---
+
+# Company Information
+
+Company
+
+Sforzando Music Academy
+
+Industry
+
+Music School
+
+Location
+
+1,
+
+Balakrishnan Road,
+
+Valmiki Nagar,
+
+Thiruvanmiyur,
+
+Chennai,
+
+Tamil Nadu 600041
+
+Phone
+
++91 98848 28646
+
+Google Rating
+
+⭐ 5.0
+
+67+ Reviews
+
+---
+
+# About Section
+
+Headline
+
+Music Beyond Notes.
+
+Content
+
+Sforzando Music Academy nurtures musicians of every age through personalized instruction, practical performance, music theory, and an inspiring learning environment where passion becomes skill.
+
+Large editorial layout.
+
+Beautiful academy photography.
+
+---
+
+# Statistics
+
+Animated counters
+
+1000+
+
+Students Trained
+
+67+
+
+Google Reviews
+
+15+
+
+Years of Excellence
+
+100%
+
+Passionate Learning
+
+---
+
+# Courses
+
+Luxury Bento Grid
+
+Piano
+
+Keyboard
+
+Acoustic Guitar
+
+Electric Guitar
+
+Music Theory
+
+Ear Training
+
+Sight Reading
+
+Performance Training
+
+Children's Music Program
+
+Adult Beginners
+
+Advanced Coaching
+
+Exam Preparation
+
+Each card
+
+Glassmorphism
+
+Glow
+
+Hover lift
+
+Animated Icons
+
+---
+
+# Meet Our Teachers ⭐⭐⭐⭐⭐
+
+Beautiful profile cards.
+
+Professional portrait.
+
+Experience.
+
+Instrument.
+
+Teaching philosophy.
+
+Favorite quote.
+
+Student success.
+
+---
+
+# Interactive Instrument Showcase
+
+Click an instrument.
+
+Piano
+
+↓
+
+Play sample notes
+
+↓
+
+Course information
+
+↓
+
+Tutor
+
+↓
+
+Duration
+
+↓
+
+Enroll
+
+Supported instruments
+
+Piano
+
+Keyboard
+
+Acoustic Guitar
+
+Electric Guitar
+
+Violin
+
+Vocals
+
+Drums
+
+---
+
+# LEARNING PATH
+
+Interactive timeline.
+
+Free Trial
+
+↓
+
+Assessment
+
+↓
+
+Beginner
+
+↓
+
+Intermediate
+
+↓
+
+Advanced
+
+↓
+
+Live Performances
+
+↓
+
+Certification
+
+---
+
+# PRACTICE ROOM EXPERIENCE ⭐⭐⭐⭐⭐
+
+Create an immersive section.
+
+Large room image.
+
+Click instruments.
+
+Hear sounds.
+
+Read about each instrument.
+
+Subtle animations.
+
+---
+
+# Student Performance Gallery
+
+Beautiful masonry gallery.
+
+Concerts
+
+Recitals
+
+Practice
+
+Workshops
+
+Exams
+
+Certificates
+
+Group Sessions
+
+Hover animations.
+
+---
+
+# Virtual Music Studio ⭐⭐⭐⭐⭐
+
+Beautiful animated studio.
+
+Click
+
+Piano
+
+↓
+
+Keyboard
+
+↓
+
+Guitar
+
+↓
+
+Amplifier
+
+↓
+
+Music Sheets
+
+Everything responds.
+
+---
+
+# Why Choose Sforzando
+
+Glass Cards.
+
+Experienced Teachers
+
+Small Batch Learning
+
+Individual Attention
+
+Flexible Timings
+
+Performance Opportunities
+
+Music Theory
+
+Friendly Environment
+
+Certified Training
+
+---
+
+# Student Success Stories
+
+Elegant testimonial carousel.
+
+Inspired by reviews.
+
+"Outstanding instructors and supportive learning."
+
+"Learning piano here has transformed the way I understand music."
+
+"Patient teachers and excellent methodology."
+
+---
+
+# Practice Progress Tracker
+
+Beautiful timeline.
+
+Lesson 1
+
+↓
+
+Practice
+
+↓
+
+Assessment
+
+↓
+
+Performance
+
+↓
+
+Certificate
+
+---
+
+# Events
+
+Upcoming
+
+Concerts
+
+Workshops
+
+Annual Day
+
+Competitions
+
+Masterclasses
+
+Timeline view.
+
+---
+
+# FAQ
+
+Accordion.
+
+Questions
+
+Do you offer free trial classes?
+
+Can adults join?
+
+Do you prepare students for exams?
+
+How long is each class?
+
+Do I need my own instrument?
+
+Can beginners join?
+
+---
+
+# Contact
+
+Beautiful split layout.
+
+Glass contact form.
+
+Fields
+
+Name
+
+Phone
+
+Age
+
+Instrument
+
+Experience Level
+
+Preferred Timing
+
+Message
+
+Buttons
+
+Book Trial Class
+
+WhatsApp
+
+Call
+
+Google Maps
+
+---
+
+# Footer
+
+Premium minimal footer.
+
+Courses
+
+Teachers
+
+Gallery
+
+Events
+
+Contact
+
+Newsletter
+
+Instagram
+
+Copyright
+
+---
+
+# PREMIUM FEATURES ⭐⭐⭐⭐⭐
+
+Interactive Piano Keyboard
+
+Floating Music Notes
+
+Animated Sound Waves
+
+Hero Music Visualization
+
+Instrument Sound Preview
+
+Course Comparison
+
+Student Dashboard Preview
+
+Practice Tracker
+
+Performance Calendar
+
+Virtual Music Studio
+
+Interactive Timeline
+
+Teacher Showcase
+
+WaveSurfer Audio Samples
+
+Video Lessons Preview
+
+Achievement Wall
+
+Certificate Gallery
+
+Spotify Playlist Integration
+
+Instagram Feed
+
+Download Prospectus PDF
+
+Book Free Trial
+
+Live WhatsApp Chat
+
+Scroll Progress
+
+Glassmorphism UI
+
+Framer Motion Everywhere
+
+SEO Optimized
+
+Accessibility
+
+Responsive Design
+
+Fast Performance
+
+---
+
+# MAGICAL MICRO INTERACTIONS ⭐⭐⭐⭐⭐
+
+• Floating music notes drift across the page.
+
+• Piano keys gently glow on hover.
+
+• Guitar strings subtly vibrate when hovered.
+
+• Musical staff lines animate between sections.
+
+• Background audio waves pulse softly.
+
+• Every section transition feels synchronized to the rhythm of music.
+
+• Golden particles shimmer around featured instruments.
+
+• Buttons emit a soft ripple, like a sound wave, when clicked.
+
+---
+
+# PERFORMANCE
+
+Performance
+
+95+
+
+Accessibility
+
+100
+
+SEO
+
+100
+
+Best Practices
+
+100
+
+---
+
+# FINAL GOAL
+
+Create a website that feels like stepping into a world-class music academy where every interaction celebrates the joy of music. The experience should be elegant, inspiring, and emotionally engaging, combining soft animations, interactive musical elements, premium glassmorphism, and refined Framer Motion transitions. Parents should immediately trust the academy for their children, while aspiring musicians of every age should feel excited to begin learning. The website should be polished enough to stand alongside internationally recognized music education brands and worthy of an Awwwards showcase.
