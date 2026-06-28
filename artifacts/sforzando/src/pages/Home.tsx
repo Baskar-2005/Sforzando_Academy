@@ -1,6 +1,8 @@
 import { AppReadyProvider } from "@/contexts/AppReadyContext";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { FloatingNotes } from "@/components/ui/FloatingNotes";
+import { MusicSheetDivider } from "@/components/ui/MusicSheetDivider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -21,6 +23,10 @@ export default function Home() {
   return (
     <AppReadyProvider>
       <LoadingScreen />
+
+      {/* Global floating music notes — fixed overlay, pointer-events: none */}
+      <FloatingNotes />
+
       <div className="min-h-screen font-sans">
         <ScrollProgress />
         <Navbar />
@@ -28,15 +34,20 @@ export default function Home() {
         <main>
           <Hero />
           <Stats />
+          <MusicSheetDivider />
           <About />
           <Courses />
+          <MusicSheetDivider />
           <Piano />
           <Teachers />
+          <MusicSheetDivider />
           <LearningPath />
           <WhyChoose />
           <Testimonials />
+          <MusicSheetDivider />
           <Events />
           <FAQ />
+          <MusicSheetDivider />
           <Contact />
         </main>
         <Footer />
