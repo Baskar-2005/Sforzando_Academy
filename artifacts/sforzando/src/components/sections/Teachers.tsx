@@ -130,12 +130,12 @@ function TeacherCard({ teacher, index }: { teacher: typeof teachers[0]; index: n
 
 export function Teachers() {
   return (
-    <section id="teachers" className="py-32 relative overflow-hidden" style={{ background: "#0D0702" }}>
+    <section id="teachers" className="py-32 relative overflow-hidden" style={{ background: "#FFF8EE" }}>
       {/* Ambient orbs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.08) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.12) 0%, transparent 70%)" }} />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(79,70,229,0.08) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.07) 0%, transparent 70%)" }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
@@ -149,7 +149,7 @@ export function Teachers() {
             style={{ background: "rgba(193,127,42,0.15)", color: "#E8A845", border: "1px solid rgba(193,127,42,0.28)" }}>
             Our Instructors
           </div>
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#FDF0D5" }}>
+          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#2C1A0E" }}>
             Meet the{" "}
             <span style={{
               background: "linear-gradient(135deg,#C17F2A,#E8A845,#D4AF37)",
@@ -158,7 +158,7 @@ export function Teachers() {
               Maestros
             </span>
           </h2>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: "#8B6A52" }}>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: "#7A4E2D" }}>
             Passionate instructors who don't just teach music — they ignite a lifelong love for it.
           </p>
         </motion.div>

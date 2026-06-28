@@ -394,15 +394,15 @@ export function Courses() {
   }, [prev, next]);
 
   return (
-    <section id="courses" className="py-28 relative overflow-hidden" style={{ background: "#0A0500" }}>
+    <section id="courses" className="py-28 relative overflow-hidden" style={{ background: "#FFF8EE" }}>
       {/* Section ambient glow */}
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 70% 40% at 50% 20%, rgba(193,127,42,0.1), transparent 70%)" }}/>
+        style={{ background: "radial-gradient(ellipse 70% 40% at 50% 20%, rgba(193,127,42,0.08), transparent 70%)" }}/>
 
       {/* Staff lines decoration */}
       {[15, 26, 37, 48, 59].map((pct, i) => (
         <div key={i} className="absolute left-0 right-0 pointer-events-none"
-          style={{ top: `${pct}%`, height: 1, background: "rgba(193,127,42,0.04)" }}/>
+          style={{ top: `${pct}%`, height: 1, background: "rgba(193,127,42,0.08)" }}/>
       ))}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -418,7 +418,7 @@ export function Courses() {
             style={{ background: "rgba(193,127,42,0.15)", color: "#E8A845", border: "1px solid rgba(193,127,42,0.28)" }}>
             ♪ Our Programs
           </div>
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#FDF0D5" }}>
+          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#2C1A0E" }}>
             Choose Your{" "}
             <span style={{
               background: "linear-gradient(135deg,#C17F2A,#E8A845,#D4AF37)",

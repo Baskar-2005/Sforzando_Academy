@@ -47,23 +47,23 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 relative overflow-hidden" style={{ background: "#080401" }}>
-      {/* Decorative huge treble clef */}
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none select-none font-black leading-none"
-        style={{ fontSize: "clamp(200px,30vw,360px)", color: "rgba(193,127,42,0.04)", lineHeight: 1, transform: "translateY(-50%) translateX(-10%)" }}>
+    <section id="contact" className="py-32 relative overflow-hidden" style={{ background: "#FFF8EE" }}>
+      {/* Decorative huge treble clef watermark */}
+      <div className="absolute left-0 top-1/2 pointer-events-none select-none font-black leading-none"
+        style={{ fontSize: "clamp(180px,28vw,320px)", color: "rgba(193,127,42,0.06)", lineHeight: 1, transform: "translateY(-50%) translateX(-10%)" }}>
         𝄞
       </div>
 
       {/* Ambient glow */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.07) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.08) 0%, transparent 70%)" }} />
       <div className="absolute bottom-0 left-1/3 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(79,70,229,0.06) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.05) 0%, transparent 70%)" }} />
 
       {/* Staff lines */}
       {[20, 32, 44, 56, 68].map((pct, i) => (
         <div key={i} className="absolute left-0 right-0 pointer-events-none"
-          style={{ top: `${pct}%`, height: 1, background: "rgba(193,127,42,0.05)" }} />
+          style={{ top: `${pct}%`, height: 1, background: "rgba(193,127,42,0.08)" }} />
       ))}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -76,10 +76,10 @@ export function Contact() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold mb-5"
-            style={{ background: "rgba(193,127,42,0.15)", color: "#E8A845", border: "1px solid rgba(193,127,42,0.28)" }}>
+            style={{ background: "rgba(193,127,42,0.12)", color: "#C17F2A", border: "1px solid rgba(193,127,42,0.25)" }}>
             Get Started
           </div>
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#FDF0D5" }}>
+          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#2C1A0E" }}>
             Begin Your{" "}
             <span style={{
               background: "linear-gradient(135deg,#C17F2A,#E8A845,#D4AF37)",
@@ -88,7 +88,7 @@ export function Contact() {
               Musical Journey
             </span>
           </h2>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: "#8B6A52" }}>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: "#7A4E2D" }}>
             Book your free trial class today — no commitment, just music.
           </p>
         </motion.div>
@@ -100,9 +100,9 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="space-y-6"
+            className="space-y-5"
           >
-            <h3 className="text-3xl font-extrabold mb-8" style={{ color: "#FDF0D5" }}>Visit Us</h3>
+            <h3 className="text-3xl font-extrabold mb-8" style={{ color: "#2C1A0E" }}>Visit Us</h3>
 
             {contactItems.map((item, i) => {
               const Icon = item.icon;
@@ -114,23 +114,23 @@ export function Contact() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: i * 0.1 }}
                   className="group flex items-start gap-4 p-4 rounded-2xl transition-all duration-300 cursor-default"
-                  style={{ background: "rgba(255,248,238,0.04)", border: "1px solid rgba(193,127,42,0.12)" }}
-                  whileHover={{ borderColor: "rgba(193,127,42,0.35)", transition: { duration: 0.2 } }}
+                  style={{ background: "rgba(193,127,42,0.06)", border: "1px solid rgba(193,127,42,0.15)" }}
+                  whileHover={{ borderColor: "rgba(193,127,42,0.4)", transition: { duration: 0.2 } }}
                 >
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
-                    style={{ background: "linear-gradient(135deg,rgba(193,127,42,0.3),rgba(232,168,69,0.2))", border: "1px solid rgba(193,127,42,0.3)" }}>
-                    <Icon className="w-5 h-5" style={{ color: "#E8A845" }} />
+                    style={{ background: "linear-gradient(135deg,rgba(193,127,42,0.2),rgba(232,168,69,0.12))", border: "1px solid rgba(193,127,42,0.25)" }}>
+                    <Icon className="w-5 h-5" style={{ color: "#C17F2A" }} />
                   </div>
                   <div>
-                    <div className="font-semibold mb-1 text-sm" style={{ color: "#E8A845" }}>{item.label}</div>
+                    <div className="font-semibold mb-1 text-sm" style={{ color: "#C17F2A" }}>{item.label}</div>
                     {item.href ? (
-                      <a href={item.href} className="transition-colors font-medium" style={{ color: "#FDF0D5" }}
-                        onMouseEnter={e => (e.currentTarget.style.color = "#E8A845")}
-                        onMouseLeave={e => (e.currentTarget.style.color = "#FDF0D5")}>
+                      <a href={item.href} className="font-medium transition-colors" style={{ color: "#2C1A0E" }}
+                        onMouseEnter={e => (e.currentTarget.style.color = "#C17F2A")}
+                        onMouseLeave={e => (e.currentTarget.style.color = "#2C1A0E")}>
                         {item.value}
                       </a>
                     ) : (
-                      <div className="text-sm leading-relaxed whitespace-pre-line" style={{ color: "#A0836A" }}>{item.value}</div>
+                      <div className="text-sm leading-relaxed whitespace-pre-line" style={{ color: "#7A4E2D" }}>{item.value}</div>
                     )}
                   </div>
                 </motion.div>
@@ -144,7 +144,7 @@ export function Contact() {
                 href="https://wa.me/919884828646" target="_blank" rel="noopener noreferrer"
                 whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}
                 className="flex items-center gap-2 font-semibold px-6 py-3 rounded-xl shadow-lg transition-colors"
-                style={{ background: "linear-gradient(135deg,#25D366,#128C7E)", color: "white", boxShadow: "0 4px 20px rgba(37,211,102,0.3)" }}
+                style={{ background: "linear-gradient(135deg,#25D366,#128C7E)", color: "white", boxShadow: "0 4px 20px rgba(37,211,102,0.25)" }}
               >
                 <MessageCircle className="w-5 h-5" />
                 WhatsApp
@@ -154,7 +154,7 @@ export function Contact() {
                 href="tel:+919884828646"
                 whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}
                 className="flex items-center gap-2 font-semibold px-6 py-3 rounded-xl transition-all"
-                style={{ background: "linear-gradient(135deg,#C17F2A,#E8A845)", color: "white", boxShadow: "0 4px 20px rgba(193,127,42,0.35)" }}
+                style={{ background: "linear-gradient(135deg,#C17F2A,#E8A845)", color: "white", boxShadow: "0 4px 20px rgba(193,127,42,0.3)" }}
               >
                 <Phone className="w-5 h-5" />
                 Call Now
@@ -167,7 +167,7 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="rounded-2xl overflow-hidden shadow-2xl"
+              className="rounded-2xl overflow-hidden shadow-lg"
               style={{ border: "1px solid rgba(193,127,42,0.2)", height: 220 }}
             >
               <iframe
@@ -185,18 +185,17 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="relative rounded-3xl p-8 lg:p-10 overflow-hidden"
+            <div className="relative rounded-3xl p-8 lg:p-10 overflow-hidden shadow-xl"
               style={{
-                background: "rgba(255,248,238,0.05)",
+                background: "white",
                 border: "1px solid rgba(193,127,42,0.2)",
-                backdropFilter: "blur(12px)",
-                boxShadow: "0 24px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)",
+                boxShadow: "0 20px 60px rgba(193,127,42,0.1)",
               }}>
-              {/* Inner glow */}
-              <div className="absolute top-0 left-0 right-0 h-px"
-                style={{ background: "linear-gradient(90deg, transparent, rgba(193,127,42,0.4), transparent)" }} />
+              {/* Amber top accent line */}
+              <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl"
+                style={{ background: "linear-gradient(90deg,#C17F2A,#E8A845,#D4AF37)" }} />
 
-              <h3 className="text-2xl font-extrabold mb-7" style={{ color: "#FDF0D5" }}>
+              <h3 className="text-2xl font-extrabold mb-7" style={{ color: "#2C1A0E" }}>
                 Book Your Free Trial
               </h3>
 
@@ -209,13 +208,13 @@ export function Contact() {
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 shadow-2xl"
+                    className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 shadow-xl"
                     style={{ background: "linear-gradient(135deg,#C17F2A,#E8A845)" }}
                   >
                     <span className="text-4xl">♪</span>
                   </motion.div>
-                  <h4 className="text-2xl font-extrabold mb-3" style={{ color: "#FDF0D5" }}>We'll be in touch!</h4>
-                  <p style={{ color: "#8B6A52" }}>
+                  <h4 className="text-2xl font-extrabold mb-3" style={{ color: "#2C1A0E" }}>We'll be in touch!</h4>
+                  <p style={{ color: "#7A4E2D" }}>
                     Thank you for your interest. Our team will contact you within 24 hours to schedule your free trial.
                   </p>
                 </motion.div>
@@ -225,11 +224,11 @@ export function Contact() {
                     <div className="grid grid-cols-2 gap-4">
                       <FormField control={form.control} name="name" render={({ field }) => (
                         <FormItem className="col-span-2 sm:col-span-1">
-                          <FormLabel style={{ color: "#A0836A" }}>Your Name</FormLabel>
+                          <FormLabel style={{ color: "#7A4E2D" }}>Your Name</FormLabel>
                           <FormControl>
                             <Input data-testid="input-name" placeholder="Arjun Sharma"
                               className="rounded-xl"
-                              style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}
+                              style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}
                               {...field} />
                           </FormControl>
                           <FormMessage />
@@ -237,11 +236,11 @@ export function Contact() {
                       )} />
                       <FormField control={form.control} name="phone" render={({ field }) => (
                         <FormItem className="col-span-2 sm:col-span-1">
-                          <FormLabel style={{ color: "#A0836A" }}>Phone Number</FormLabel>
+                          <FormLabel style={{ color: "#7A4E2D" }}>Phone Number</FormLabel>
                           <FormControl>
                             <Input data-testid="input-phone" placeholder="+91 98765 43210"
                               className="rounded-xl"
-                              style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}
+                              style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}
                               {...field} />
                           </FormControl>
                           <FormMessage />
@@ -251,11 +250,11 @@ export function Contact() {
                     <div className="grid grid-cols-2 gap-4">
                       <FormField control={form.control} name="age" render={({ field }) => (
                         <FormItem>
-                          <FormLabel style={{ color: "#A0836A" }}>Age</FormLabel>
+                          <FormLabel style={{ color: "#7A4E2D" }}>Age</FormLabel>
                           <FormControl>
                             <Input data-testid="input-age" type="number" placeholder="12"
                               className="rounded-xl"
-                              style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}
+                              style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}
                               {...field} />
                           </FormControl>
                           <FormMessage />
@@ -263,11 +262,11 @@ export function Contact() {
                       )} />
                       <FormField control={form.control} name="instrument" render={({ field }) => (
                         <FormItem>
-                          <FormLabel style={{ color: "#A0836A" }}>Instrument</FormLabel>
+                          <FormLabel style={{ color: "#7A4E2D" }}>Instrument</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger data-testid="select-instrument" className="rounded-xl"
-                                style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}>
+                                style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}>
                                 <SelectValue placeholder="Choose..." />
                               </SelectTrigger>
                             </FormControl>
@@ -287,11 +286,11 @@ export function Contact() {
                     <div className="grid grid-cols-2 gap-4">
                       <FormField control={form.control} name="experience" render={({ field }) => (
                         <FormItem>
-                          <FormLabel style={{ color: "#A0836A" }}>Experience</FormLabel>
+                          <FormLabel style={{ color: "#7A4E2D" }}>Experience</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger data-testid="select-experience" className="rounded-xl"
-                                style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}>
+                                style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}>
                                 <SelectValue placeholder="Level..." />
                               </SelectTrigger>
                             </FormControl>
@@ -306,11 +305,11 @@ export function Contact() {
                       )} />
                       <FormField control={form.control} name="timing" render={({ field }) => (
                         <FormItem>
-                          <FormLabel style={{ color: "#A0836A" }}>Preferred Timing</FormLabel>
+                          <FormLabel style={{ color: "#7A4E2D" }}>Preferred Timing</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger data-testid="select-timing" className="rounded-xl"
-                                style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}>
+                                style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}>
                                 <SelectValue placeholder="Time..." />
                               </SelectTrigger>
                             </FormControl>
@@ -326,12 +325,12 @@ export function Contact() {
                     </div>
                     <FormField control={form.control} name="message" render={({ field }) => (
                       <FormItem>
-                        <FormLabel style={{ color: "#A0836A" }}>Message (optional)</FormLabel>
+                        <FormLabel style={{ color: "#7A4E2D" }}>Message (optional)</FormLabel>
                         <FormControl>
                           <Textarea data-testid="input-message"
                             placeholder="Tell us a bit about your musical goals..."
                             className="resize-none rounded-xl"
-                            style={{ background: "rgba(255,248,238,0.06)", borderColor: "rgba(193,127,42,0.25)", color: "#FDF0D5" }}
+                            style={{ background: "#FFF8EE", borderColor: "rgba(193,127,42,0.3)", color: "#2C1A0E" }}
                             rows={3} {...field} />
                         </FormControl>
                         <FormMessage />
@@ -344,7 +343,7 @@ export function Contact() {
                       className="w-full font-bold py-4 rounded-xl text-white text-base mt-2"
                       style={{
                         background: "linear-gradient(135deg,#C17F2A,#E8A845)",
-                        boxShadow: "0 8px 32px rgba(193,127,42,0.4)",
+                        boxShadow: "0 8px 28px rgba(193,127,42,0.35)",
                       }}
                     >
                       Book Trial Class ♪

@@ -106,12 +106,12 @@ function EventPoster({ ev, index }: { ev: typeof events[0]; index: number }) {
 
 export function Events() {
   return (
-    <section id="events" className="py-32 relative overflow-hidden" style={{ background: "#0A0502" }}>
+    <section id="events" className="py-32 relative overflow-hidden" style={{ background: "#FFF8EE" }}>
       {/* Ambient glow blobs */}
       <div className="absolute top-20 left-10 w-72 h-72 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(217,119,6,0.1) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.1) 0%, transparent 70%)" }} />
       <div className="absolute bottom-20 right-10 w-72 h-72 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(190,24,93,0.1) 0%, transparent 70%)" }} />
+        style={{ background: "radial-gradient(circle, rgba(193,127,42,0.07) 0%, transparent 70%)" }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
@@ -126,7 +126,7 @@ export function Events() {
             <Calendar className="w-4 h-4" />
             Upcoming Events
           </div>
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#FDF0D5" }}>
+          <h2 className="text-5xl md:text-6xl font-extrabold mb-5 leading-tight" style={{ color: "#2C1A0E" }}>
             Mark Your{" "}
             <span style={{
               background: "linear-gradient(135deg,#C17F2A,#E8A845,#D4AF37)",
@@ -135,7 +135,7 @@ export function Events() {
               Calendar
             </span>
           </h2>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: "#8B6A52" }}>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: "#7A4E2D" }}>
             From intimate workshops to grand concerts — music is always in the air at Sforzando.
           </p>
         </motion.div>
